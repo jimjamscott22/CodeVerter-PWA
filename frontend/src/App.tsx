@@ -81,6 +81,10 @@ export default function App() {
     setModelsError('');
     try {
       const res = await fetch('/api/models');
+      if (!res.ok) {
+        setModelsError(`Backend error: ${res.status}`);
+        return;
+      }
       const data = await res.json();
       const list: string[] = data.models ?? [];
       setModels(list);
@@ -196,7 +200,7 @@ export default function App() {
           className="flex items-center gap-1.5 px-3 py-1 border border-green-700 text-green-600 text-xs hover:bg-green-500 hover:text-black hover:border-green-500 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <RefreshCw className={`w-3 h-3 ${isLoadingModels ? 'animate-spin' : ''}`} />
-          {isLoadingModels ? 'LOADING...' : '⟳ REFRESH'}
+          {isLoadingModels ? 'LOADING...' : 'REFRESH'}
         </button>
       </div>
 
